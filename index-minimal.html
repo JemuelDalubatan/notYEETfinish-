@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank ATM - Minimal Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f0c29;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .atm-machine {
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+        .atm-screen {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 400px;
+        }
+        h1 {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+        .terms-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .checkbox-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .checkbox-container label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        button:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="atm-machine">
+        <div class="atm-screen">
+            <h1>🏦 SecureBank ATM</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">Minimal Test Version</p>
+            
+            <div class="terms-box">
+                <h3>Terms & Conditions</h3>
+                <ul>
+                    <li>This is a virtual simulator</li>
+                    <li>No real money involved</li>
+                    <li>Educational purposes only</li>
+                </ul>
+            </div>
+            
+            <div class="checkbox-container">
+                <label>
+                    <input type="checkbox" id="acceptTerms">
+                    <span>I accept the terms</span>
+                </label>
+            </div>
+            
+            <button id="proceedBtn" disabled>Continue to ATM</button>
+            
+            <div class="status" id="status">
+                Status: <span id="statusText">Waiting for checkbox...</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        console.log('=== MINIMAL TEST PAGE LOADED ===');
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded');
+            
+            const checkbox = document.getElementById('acceptTerms');
+            const button = document.getElementById('proceedBtn');
+            const statusText = document.getElementById('statusText');
+            
+            console.log('Elements found:', {
+                checkbox: !!checkbox,
+                button: !!button,
+                statusText: !!statusText
+            });
+            
+            if (checkbox && button) {
+                // Initial state
+                button.disabled = !checkbox.checked;
+                statusText.textContent = 'Checkbox is ' + (checkbox.checked ? 'CHECKED' : 'unchecked');
+                
+                // Add change listener
+                checkbox.addEventListener('change', function() {
+                    console.log('✅ CHECKBOX CHANGED! Checked:', this.checked);
+                    button.disabled = !this.checked;
+                    statusText.textContent = this.checked ? 
+                        '✅ CHECKBOX CHECKED - Button enabled!' : 
+                        'Checkbox unchecked - Button disabled';
+                });
+                
+                // Add click listener to button
+                button.addEventListener('click', function() {
+                    console.log('🎉 BUTTON CLICKED!');
+                    alert('SUCCESS! Button is clickable and working!');
+                });
+                
+                console.log('✅ Event listeners attached successfully');
+            } else {
+                console.error('❌ Elements not found!');
+                statusText.textContent = '❌ ERROR: Elements not found';
+            }
+        });
+        
+        // Test if clicks work at all
+        document.body.addEventListener('click', function(e) {
+            console.log('Click detected on:', e.target.tagName, e.target.id || e.target.className);
+        });
+    </script>
+</body>
+</html>

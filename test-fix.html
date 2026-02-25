@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .checkbox-container {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>Click Test</h1>
+        <p>This tests if clicks work properly after the fix.</p>
+        
+        <div class="checkbox-container">
+            <input type="checkbox" id="testCheckbox">
+            <label for="testCheckbox">Check this box to enable the button</label>
+        </div>
+        
+        <button id="testButton" disabled>Click Me (Disabled)</button>
+        
+        <div class="status" id="status">
+            Status: Waiting for checkbox...
+        </div>
+    </div>
+    
+    <script>
+        console.log('🔧 Test script loaded');
+        
+        const checkbox = document.getElementById('testCheckbox');
+        const button = document.getElementById('testButton');
+        const status = document.getElementById('status');
+        
+        checkbox.addEventListener('change', function() {
+            console.log('✅ Checkbox changed! Checked:', this.checked);
+            button.disabled = !this.checked;
+            button.textContent = this.checked ? 'Click Me (Enabled)' : 'Click Me (Disabled)';
+            status.textContent = this.checked ? 'Status: Button enabled!' : 'Status: Waiting for checkbox...';
+        });
+        
+        button.addEventListener('click', function() {
+            console.log('🖱️ Button clicked!');
+            if (!this.disabled) {
+                status.textContent = 'Status: Button was clicked successfully! ✅';
+                status.style.background = '#d4edda';
+                status.style.color = '#155724';
+            }
+        });
+        
+        console.log('✅ All event listeners attached');
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            background: #f0f0f0;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .checkbox-container {
+            margin: 20px 0;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h2>Click Test</h2>
+        <p>This is a simple test to verify clicks work:</p>
+        
+        <div class="checkbox-container">
+            <label>
+                <input type="checkbox" id="testCheckbox">
+                I accept the terms
+            </label>
+        </div>
+        
+        <button id="testButton" disabled>Continue</button>
+        
+        <div class="status" id="status">
+            Checkbox: <span id="checkboxStatus">unchecked</span><br>
+            Button: <span id="buttonStatus">disabled</span>
+        </div>
+    </div>
+    
+    <script>
+        const checkbox = document.getElementById('testCheckbox');
+        const button = document.getElementById('testButton');
+        const checkboxStatus = document.getElementById('checkboxStatus');
+        const buttonStatus = document.getElementById('buttonStatus');
+        
+        checkbox.addEventListener('change', function() {
+            button.disabled = !this.checked;
+            checkboxStatus.textContent = this.checked ? 'CHECKED ✓' : 'unchecked';
+            buttonStatus.textContent = button.disabled ? 'disabled' : 'ENABLED ✓';
+            console.log('Checkbox changed:', this.checked);
+        });
+        
+        button.addEventListener('click', function() {
+            alert('Button clicked! Everything works!');
+        });
+        
+        console.log('Test page loaded successfully');
+    </script>
+</body>
+</html>

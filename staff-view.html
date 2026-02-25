@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Staff Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="staff-view.css">
+</head>
+<body>
+    <!-- View Toggle Switch -->
+    <div class="view-toggle-container">
+        <span class="toggle-label">Client View</span>
+        <label class="toggle-switch">
+            <input type="checkbox" id="viewToggle" checked onchange="toggleView()">
+            <span class="toggle-slider"></span>
+        </label>
+        <span class="toggle-label active">Staff View</span>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="gradient-bg"></div>
+        <div class="rain-container"></div>
+    </div>
+
+    <!-- Staff Dashboard -->
+    <div class="staff-dashboard">
+        <div class="dashboard-header">
+            <div class="header-left">
+                <h1>🏦 SecureBank Staff Dashboard</h1>
+                <p>Backend Operations & Account Management</p>
+            </div>
+            <div class="header-right">
+                <button class="global-language-btn" onclick="cycleStaffLanguage()" id="staffLanguageBtn" title="Change Language">
+                    🌐 English
+                </button>
+                <div class="staff-info">
+                    <span class="staff-icon">👤</span>
+                    <div>
+                        <div class="staff-name">Staff Member</div>
+                        <div class="staff-role">Account Manager</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalAccounts">2</div>
+                    <div class="stat-label">Total Accounts</div>
+                </div>
+            </div>
+            <div class="stat-card alert">
+                <div class="stat-icon">🚨</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="fraudAlerts">0</div>
+                    <div class="stat-label">Fraud Alerts</div>
+                </div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-icon">🔐</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="pinResets">0</div>
+                    <div class="stat-label">PIN Reset Requests</div>
+                </div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-icon">💰</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalTransactions">0</div>
+                    <div class="stat-label">Today's Transactions</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Left Column -->
+            <div class="content-left">
+                <!-- Fraud Alerts -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>🚨 Fraud Alerts</h3>
+                        <span class="badge badge-danger" id="alertCount">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="fraudAlertsList" class="alerts-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">✅</div>
+                                <p>No fraud alerts at this time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIN Reset Requests -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>🔐 PIN Reset Requests</h3>
+                        <span class="badge badge-warning" id="resetCount">0</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="pinResetsList" class="requests-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📋</div>
+                                <p>No pending PIN reset requests</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistant -->
+                <div class="dashboard-card ai-card">
+                    <div class="card-header">
+                        <h3>🤖 AI Assistant</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="aiRecommendations" class="ai-recommendations">
+                            <div class="ai-message">
+                                <div class="ai-icon">🤖</div>
+                                <div class="ai-text">
+                                    <strong>AI Ready</strong>
+                                    <p>I'll provide real-time recommendations for fraud detection and account management.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Insights -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>💱 Currency Insights</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="currencyInsights" class="currency-insights">
+                            <div class="empty-state">
+                                <div class="empty-icon">💱</div>
+                                <p>Loading currency data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="content-right">
+                <!-- Account Management -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>👥 Account Management</h3>
+                        <button class="btn-refresh" onclick="refreshAccounts(event)">🔄 Refresh</button>
+                    </div>
+                    <div class="card-body">
+                        <div id="accountsList" class="accounts-list">
+                            <!-- Accounts will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>📊 Recent Transactions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="transactionsList" class="transactions-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📝</div>
+                                <p>No transactions yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Details Modal -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Account Details</h3>
+                <button class="modal-close" onclick="closeAccountModal()">×</button>
+            </div>
+            <div class="modal-body" id="accountModalBody">
+                <!-- Account details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="rain-animation.js"></script>
+    <script src="ai-currency.js"></script>
+    <script src="ai-security.js"></script>
+    <script src="script.js"></script>
+    <script src="staff-view.js"></script>
+</body>
+</html>
